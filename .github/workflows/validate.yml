@@ -1,0 +1,14 @@
+name: Validate blueprints
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every blueprint.json is valid JSON with steps
+        run: |
+          status=0
+          for f in */blueprint.json; do
+            if jq -e '.steps | type == "array"' "$f" > /dev/null; then echo "ok   $f"; else echo "FAIL $f"; status=1; fi
+          done
+          exit $status
