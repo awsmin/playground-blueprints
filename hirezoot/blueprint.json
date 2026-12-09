@@ -8,7 +8,7 @@
       "Jobs"
     ]
   },
-  "landingPage": "/wp-admin/edit.php?post_type=awsm_job_openings&page=awsm-jobs-overview",
+  "landingPage": "/",
   "preferredVersions": {
     "php": "8.2",
     "wp": "latest"
