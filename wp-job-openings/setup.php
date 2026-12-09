@@ -310,6 +310,50 @@ foreach ( [
 		'post_status' => 'publish', 'post_type' => 'page', 'page_template' => $tpl,
 	] );
 }
+// ── Layout showcase: one page per listing layout ─────────────────────────────
+// Each page holds the HireZoot block with different settings, in a wide group
+// so grids and sidebars have room.
+$listing = fn( array $attrs ) => '<!-- wp:group {"align":"wide","layout":{"type":"default"}} --><div class="wp-block-group alignwide">'
+	. '<!-- wp:wp-job-openings/blocks ' . wp_json_encode( (object) $attrs ) . " -->\n<p class=\"wp-block-wp-job-openings-blocks\"></p>\n<!-- /wp:wp-job-openings/blocks -->"
+	. '</div><!-- /wp:group -->';
+$settings_note = fn( $t ) => "<!-- wp:paragraph {\"fontSize\":\"small\"} --><p class=\"has-small-font-size\"><strong>Block settings:</strong> $t</p><!-- /wp:paragraph -->";
+$layouts = [
+	'list'         => [ 'List', 'A simple list with search and filters on top. This is the default layout.',
+		'Layout: List · Filters: Top · Button style: None',
+		$listing( [] ) ],
+	'grid'         => [ 'Grid', 'Cards in three columns, each showing the team and location, with filled buttons.',
+		'Layout: Grid · Columns: 3 · Specs shown: Job Category, Job Location · Button style: Fill',
+		$listing( [ 'layout' => 'grid', 'number_of_columns' => 3, 'other_options' => [ 'job-category', 'job-location' ], 'hz_button_style' => 'filled', 'hz_button_background_color' => '#00786f', 'hz_button_text_color' => '#ffffff', 'hz_bs_border' => [ 'width' => '1px', 'color' => '#00786f' ] ] ) ],
+	'grid-sidebar' => [ 'Grid with sidebar filters', 'A two-column grid with search and filters in a sidebar.',
+		'Layout: Grid · Columns: 2 · Filters: Side · Specs shown: Job Type, Job Location · Button style: Outline',
+		$listing( [ 'layout' => 'grid', 'number_of_columns' => 2, 'placement' => 'side', 'other_options' => [ 'job-type', 'job-location' ], 'hz_button_style' => 'outlined', 'hz_button_text_color' => '#00786f', 'hz_bs_border' => [ 'width' => '1px', 'color' => '#00786f' ] ] ) ],
+	'list-sidebar' => [ 'List with sidebar and pagination', 'A list with sidebar filters, four jobs per page and numbered pages.',
+		'Layout: List · Filters: Side · Jobs per page: 4 · Pagination: Classic · Specs shown: Job Category, Job Type, Job Location',
+		$listing( [ 'placement' => 'side', 'listing_per_page' => 4, 'pagination' => 'classic', 'other_options' => [ 'job-category', 'job-type', 'job-location' ] ] ) ],
+	'grid-compact' => [ 'Compact grid', 'Four columns with search and filters turned off, for a home page or a short "We are hiring" section.',
+		'Layout: Grid · Columns: 4 · Search: Off · Filters: Off · Specs shown: Job Location · Button style: Fill',
+		$listing( [ 'layout' => 'grid', 'number_of_columns' => 4, 'search' => false, 'enable_job_filter' => false, 'other_options' => [ 'job-location' ], 'hz_button_style' => 'filled', 'hz_button_background_color' => '#00786f', 'hz_button_text_color' => '#ffffff', 'hz_bs_border' => [ 'width' => '1px', 'color' => '#00786f' ] ] ) ],
+];
+$ids['layouts'] = wp_insert_post( [ 'post_title' => 'Layouts', 'post_name' => 'layouts', 'post_status' => 'publish', 'post_type' => 'page', 'post_content' => '' ] );
+$layout_links   = [];
+foreach ( $layouts as $slug => [ $title, $intro, $note, $block ] ) {
+	$ids[ "layout-$slug" ] = wp_insert_post( [
+		'post_title'   => $title,
+		'post_name'    => $slug,
+		'post_parent'  => $ids['layouts'],
+		'post_status'  => 'publish',
+		'post_type'    => 'page',
+		'post_content' => $p( $intro ) . $settings_note( $note ) . $block,
+	] );
+	$layout_links[] = sprintf( '<a href="%s">%s</a>: %s', get_permalink( $ids[ "layout-$slug" ] ), $title, $intro );
+}
+wp_update_post( [
+	'ID'           => $ids['layouts'],
+	'post_content' => $p( 'HireZoot can show your jobs in different ways. Each page below uses the same 10 jobs with different settings of the HireZoot block, so you can compare them.' )
+		. $list( $layout_links )
+		. $p( 'To change a layout, edit the page and select the HireZoot block. Its settings are in the sidebar.' ),
+] );
+
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $ids['home'] );
 update_option( 'page_for_posts', $ids['blog'] );
@@ -317,10 +361,14 @@ update_option( 'awsm_select_page_listing', $ids['careers'] );
 update_option( 'awsm_jobs_default_listing_page_id', $ids['careers'] );
 
 // ── Header navigation ────────────────────────────────────────────────────────
-$nav = '';
-foreach ( [ 'careers' => 'Careers', 'about' => 'About', 'blog' => 'Blog' ] as $slug => $label ) {
-	$nav .= sprintf( '<!-- wp:navigation-link {"label":"%s","type":"page","id":%d,"url":"%s","kind":"post-type"} /-->', $label, $ids[ $slug ], get_permalink( $ids[ $slug ] ) );
+$nav_link = fn( $key, $label ) => sprintf( '<!-- wp:navigation-link {"label":"%s","type":"page","id":%d,"url":"%s","kind":"post-type"} /-->', esc_attr( $label ), $ids[ $key ], get_permalink( $ids[ $key ] ) );
+$nav      = $nav_link( 'careers', 'Careers' );
+$nav     .= sprintf( '<!-- wp:navigation-submenu {"label":"Layouts","type":"page","id":%d,"url":"%s","kind":"post-type"} -->', $ids['layouts'], get_permalink( $ids['layouts'] ) );
+foreach ( $layouts as $slug => [ $title ] ) {
+	$nav .= $nav_link( "layout-$slug", $title );
 }
+$nav .= '<!-- /wp:navigation-submenu -->';
+$nav .= $nav_link( 'about', 'About' ) . $nav_link( 'blog', 'Blog' );
 wp_insert_post( [ 'post_type' => 'wp_navigation', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => $nav ] );
 
 // ── Footer: replace Ollie's placeholder footer ───────────────────────────────
