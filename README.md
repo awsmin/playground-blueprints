@@ -31,6 +31,6 @@ A check on every push makes sure each blueprint is valid JSON.
 
 ## Demo notes
 
-**AccessMate** sets up a fictional coffee shop, Ember & Oak Coffee, on the Ollie theme and opens on the AccessMate dashboard. Home, Menu and Visit Us have deliberate accessibility problems for AccessMate to find; About and Journal are clean for comparison. Photos load from picsum.photos when the demo starts.
+**AccessMate** sets up a fictional coffee shop, Ember & Oak Coffee, on the Ollie theme. It opens on the home page with the AccessMate scan panel open (`/?accessmate_scan=1`), and the visitor accessibility widget is switched on, bottom-left. The content lives in `accessmate/setup.php`. Home, Menu and Visit Us have deliberate accessibility problems for AccessMate to find; About and Journal are clean for comparison. Photos load from picsum.photos when the demo starts.
 
 **HireZoot** sets up a careers site for a fictional product studio, Brightline Studio, on the Ollie theme and opens on the home page, which shows the jobs as a grid; the HireZoot screens are in the dashboard. It has 10 jobs across 5 teams and 15 applications with PDF résumés; visitors can also apply themselves. A Layouts menu shows the HireZoot block in five setups: list, grid, grid with sidebar filters, list with sidebar and pagination, and a compact grid. The content lives in `hirezoot/setup.php`. Photos load from picsum.photos when the demo starts.
