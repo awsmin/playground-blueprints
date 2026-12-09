@@ -395,4 +395,22 @@ $fid = wp_insert_post( [ 'post_type' => 'wp_template_part', 'post_name' => 'foot
 wp_set_object_terms( $fid, get_stylesheet(), 'wp_theme' );
 wp_set_object_terms( $fid, 'footer', 'wp_template_part_area' );
 
+// ── Job detail pages ─────────────────────────────────────────────────────────
+// HireZoot's two-column layout (Settings → Appearance → Job Detail Page), in a
+// theme template for jobs that drops the author/date line and related posts
+// of Ollie's single-post template, and is wide enough for two columns.
+update_option( 'awsm_jobs_details_page_layout', 'two' );
+$job_template = <<<HTML
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|xx-large","bottom":"var:preset|spacing|xx-large","left":"var:preset|spacing|medium","right":"var:preset|spacing|medium"},"blockGap":"var:preset|spacing|large"}},"layout":{"type":"constrained","contentSize":"1140px"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--xx-large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--xx-large);padding-left:var(--wp--preset--spacing--medium)">
+<!-- wp:post-title {"level":1,"fontFamily":"secondary"} /-->
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer"} /-->
+HTML;
+$tid = wp_insert_post( [ 'post_type' => 'wp_template', 'post_name' => 'single-awsm_job_openings', 'post_title' => 'Single Job', 'post_excerpt' => 'Job detail page without post meta or related posts.', 'post_status' => 'publish', 'post_content' => $job_template ] );
+wp_set_object_terms( $tid, get_stylesheet(), 'wp_theme' );
+
 flush_rewrite_rules();
