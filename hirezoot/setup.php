@@ -259,6 +259,11 @@ foreach ( $posts as [ $title, $thumb, $days, $content ] ) {
 
 // ── Pages ────────────────────────────────────────────────────────────────────
 $open_roles = count( $job_ids );
+// HireZoot block in a wide group, so grids and sidebars have room.
+$listing = fn( array $attrs ) => '<!-- wp:group {"align":"wide","layout":{"type":"default"}} --><div class="wp-block-group alignwide">'
+	. '<!-- wp:wp-job-openings/blocks ' . wp_json_encode( (object) $attrs ) . " -->\n<p class=\"wp-block-wp-job-openings-blocks\"></p>\n<!-- /wp:wp-job-openings/blocks -->"
+	. '</div><!-- /wp:group -->';
+$home_listing = $listing( [ 'layout' => 'grid', 'number_of_columns' => 3, 'other_options' => [ 'job-category', 'job-location' ], 'hz_button_style' => 'filled', 'hz_button_background_color' => '#00786f', 'hz_button_text_color' => '#ffffff', 'hz_bs_border' => [ 'width' => '1px', 'color' => '#00786f' ] ] );
 $home = <<<HTML
 <!-- wp:cover {"url":"{$img[192]['url']}","id":{$img[192]['id']},"dimRatio":70,"overlayColor":"main","minHeight":600,"align":"full"} -->
 <div class="wp-block-cover alignfull" style="min-height:600px"><span aria-hidden="true" class="wp-block-cover__background has-main-background-color has-background-dim-70 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-{$img[192]['id']}" alt="" src="{$img[192]['url']}" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
@@ -268,6 +273,14 @@ $home = <<<HTML
 </div></div>
 <!-- /wp:cover -->
 
+<!-- wp:group {"align":"full","backgroundColor":"tertiary","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-tertiary-background-color has-background" style="margin-top:0;padding-top:var(--wp--preset--spacing--x-large);padding-bottom:var(--wp--preset--spacing--x-large)">
+<!-- wp:heading {"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">Find your role</h2><!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">Filter by team, job type or location, or search for a role.</p><!-- /wp:paragraph -->
+{$home_listing}
+</div>
+<!-- /wp:group -->
+
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|xx-large","bottom":"var:preset|spacing|x-large"}}}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--xx-large);padding-bottom:var(--wp--preset--spacing--x-large)">
 <!-- wp:heading {"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">Why people join Brightline</h2><!-- /wp:heading -->
@@ -276,16 +289,6 @@ $home = <<<HTML
 <!-- wp:column --><div class="wp-block-column">{$figure(60)}{$h( 'Time to do it well', 3 )}{$p( 'No crunch, no hero culture. We plan realistic timelines and protect focus time for everyone.' )}</div><!-- /wp:column -->
 <!-- wp:column --><div class="wp-block-column">{$figure(7)}{$h( 'Room to grow', 3 )}{$p( 'A learning budget, mentoring and clear career paths for every role, whether you want to lead or go deep.' )}</div><!-- /wp:column -->
 </div><!-- /wp:columns -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"tertiary","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-tertiary-background-color has-background" style="padding-top:var(--wp--preset--spacing--x-large);padding-bottom:var(--wp--preset--spacing--x-large)">
-<!-- wp:heading {"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">Find your role</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">Filter by team, job type or location, or search for a role.</p><!-- /wp:paragraph -->
-<!-- wp:wp-job-openings/blocks -->
-<p class="wp-block-wp-job-openings-blocks"></p>
-<!-- /wp:wp-job-openings/blocks -->
 </div>
 <!-- /wp:group -->
 HTML;
@@ -311,11 +314,6 @@ foreach ( [
 	] );
 }
 // ── Layout showcase: one page per listing layout ─────────────────────────────
-// Each page holds the HireZoot block with different settings, in a wide group
-// so grids and sidebars have room.
-$listing = fn( array $attrs ) => '<!-- wp:group {"align":"wide","layout":{"type":"default"}} --><div class="wp-block-group alignwide">'
-	. '<!-- wp:wp-job-openings/blocks ' . wp_json_encode( (object) $attrs ) . " -->\n<p class=\"wp-block-wp-job-openings-blocks\"></p>\n<!-- /wp:wp-job-openings/blocks -->"
-	. '</div><!-- /wp:group -->';
 $settings_note = fn( $t ) => "<!-- wp:paragraph {\"fontSize\":\"small\"} --><p class=\"has-small-font-size\"><strong>Block settings:</strong> $t</p><!-- /wp:paragraph -->";
 $layouts = [
 	'list'         => [ 'List', 'A simple list with search and filters on top. This is the default layout.',
