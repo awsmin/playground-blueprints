@@ -122,7 +122,7 @@
       "path": "/tmp/setup.php",
       "data": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/awsmin/playground-blueprints/main/wp-job-openings/setup.php"
+        "url": "https://raw.githubusercontent.com/awsmin/playground-blueprints/main/hirezoot/setup.php"
       }
     },
     {
