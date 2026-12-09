@@ -5,6 +5,7 @@
 | Plugin | Live demo |
 |---|---|
 | [AccessMate](https://wordpress.org/plugins/accessmate/) | [Open demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/awsmin/playground-blueprints/main/accessmate/blueprint.json) |
+| [HireZoot](https://wordpress.org/plugins/wp-job-openings/) | [Open demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/awsmin/playground-blueprints/main/wp-job-openings/blueprint.json) |
 
 Each visitor gets a private, temporary WordPress site in their browser. Nothing is saved after the tab is closed. Setup takes 30–60 seconds.
 
@@ -19,7 +20,7 @@ The link stays the same when the blueprint changes: edit the file, push to `main
 ## Adding a plugin
 
 1. Create a folder named after the plugin's wordpress.org slug, e.g. `wp-job-openings/`.
-2. Add `blueprint.json` to it. Start from `accessmate/blueprint.json`, or see the [blueprint docs](https://wordpress.github.io/wordpress-playground/blueprints).
+2. Add `blueprint.json` to it. Start from an existing one, or see the [blueprint docs](https://wordpress.github.io/wordpress-playground/blueprints). For more than a few lines of setup, put the PHP in a `setup.php` next to it, as `wp-job-openings/` does: the blueprint downloads it from this repo and runs it.
 3. Test it locally:
    ```
    npx @wp-playground/cli@latest server --blueprint=<plugin-folder>/blueprint.json
@@ -31,3 +32,5 @@ A check on every push makes sure each blueprint is valid JSON.
 ## Demo notes
 
 **AccessMate** sets up a fictional coffee shop, Ember & Oak Coffee, on the Ollie theme and opens on the AccessMate dashboard. Home, Menu and Visit Us have deliberate accessibility problems for AccessMate to find; About and Journal are clean for comparison. Photos load from picsum.photos when the demo starts.
+
+**HireZoot** sets up a careers site for a fictional product studio, Brightline Studio, on the Ollie theme and opens on the HireZoot overview. It has 10 jobs across 5 teams and 15 applications with PDF résumés; visitors can also apply themselves. The content lives in `wp-job-openings/setup.php`. Photos load from picsum.photos when the demo starts.

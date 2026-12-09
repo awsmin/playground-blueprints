@@ -1,0 +1,133 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "HireZoot demo",
+    "description": "HireZoot on a careers site for a fictional product studio, with jobs and applications.",
+    "author": "awsm",
+    "categories": [
+      "Jobs"
+    ]
+  },
+  "landingPage": "/wp-admin/edit.php?post_type=awsm_job_openings&page=awsm-jobs-overview",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "ollie"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wp-job-openings"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Brightline Studio",
+        "blogdescription": "Careers at a product studio for healthcare, education and climate teams"
+      }
+    },
+    {
+      "step": "mkdir",
+      "path": "/tmp/demo-images"
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/192.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/192/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/3.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/3/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/60.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/60/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/7.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/7/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/1.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/1/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/201.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/201/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/445.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/445/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/demo-images/180.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://picsum.photos/id/180/1200/800"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/setup.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/awsmin/playground-blueprints/main/wp-job-openings/setup.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/tmp/setup.php';"
+    }
+  ]
+}
