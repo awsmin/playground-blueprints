@@ -265,18 +265,16 @@ $listing = fn( array $attrs ) => '<!-- wp:group {"align":"wide","layout":{"type"
 	. '</div><!-- /wp:group -->';
 $home_listing = $listing( [ 'layout' => 'grid', 'number_of_columns' => 3, 'other_options' => [ 'job-category', 'job-location' ], 'hz_button_style' => 'filled', 'hz_button_background_color' => '#00786f', 'hz_button_text_color' => '#ffffff', 'hz_bs_border' => [ 'width' => '1px', 'color' => '#00786f' ] ] );
 $home = <<<HTML
-<!-- wp:cover {"url":"{$img[192]['url']}","id":{$img[192]['id']},"dimRatio":70,"overlayColor":"main","minHeight":600,"align":"full"} -->
-<div class="wp-block-cover alignfull" style="min-height:600px"><span aria-hidden="true" class="wp-block-cover__background has-main-background-color has-background-dim-70 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-{$img[192]['id']}" alt="" src="{$img[192]['url']}" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
-<!-- wp:heading {"level":1,"textAlign":"center","textColor":"base","fontSize":"xx-large"} --><h1 class="wp-block-heading has-text-align-center has-base-color has-text-color has-xx-large-font-size">Build products people love to use</h1><!-- /wp:heading -->
+<!-- wp:cover {"url":"{$img[192]['url']}","id":{$img[192]['id']},"dimRatio":70,"overlayColor":"main","minHeight":280,"align":"full"} -->
+<div class="wp-block-cover alignfull" style="min-height:280px"><span aria-hidden="true" class="wp-block-cover__background has-main-background-color has-background-dim-70 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-{$img[192]['id']}" alt="" src="{$img[192]['url']}" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
+<!-- wp:heading {"level":1,"textAlign":"center","textColor":"base","fontSize":"x-large"} --><h1 class="wp-block-heading has-text-align-center has-base-color has-text-color has-x-large-font-size">Build products people love to use</h1><!-- /wp:heading -->
 <!-- wp:paragraph {"align":"center","textColor":"base"} --><p class="has-text-align-center has-base-color has-text-color">We are a product studio of designers, engineers and researchers. We are hiring for $open_roles roles across five teams.</p><!-- /wp:paragraph -->
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/careers/">View open roles</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div></div>
 <!-- /wp:cover -->
 
-<!-- wp:group {"align":"full","backgroundColor":"tertiary","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-tertiary-background-color has-background" style="margin-top:0;padding-top:var(--wp--preset--spacing--x-large);padding-bottom:var(--wp--preset--spacing--x-large)">
+<!-- wp:group {"align":"full","backgroundColor":"tertiary","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|large","bottom":"var:preset|spacing|x-large"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-tertiary-background-color has-background" style="margin-top:0;padding-top:var(--wp--preset--spacing--large);padding-bottom:var(--wp--preset--spacing--x-large)">
 <!-- wp:heading {"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">Find your role</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">Filter by team, job type or location, or search for a role.</p><!-- /wp:paragraph -->
 {$home_listing}
 </div>
 <!-- /wp:group -->
